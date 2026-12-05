@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestor de Entregas Académicas | Universidad EDEC</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div>
+        <p class="eyebrow">Miniaplicación Web Final • Unidad 3</p>
+        <h1>Gestor de Entregas y Tareas Académicas</h1>
+        <p class="subtitle">Organiza actividades, controla prioridades y conserva tu progreso localmente.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-layout">
+    <!-- Columna izquierda: Formulario de alta -->
+    <section class="panel form-panel" aria-labelledby="form-heading">
+      <h2 id="form-heading">Registrar nueva actividad</h2>
+      <form id="task-form" novalidate>
+        <div class="field">
+          <label for="task-title">Título de la actividad <span aria-hidden="true">*</span></label>
+          <input type="text" id="task-title" name="title" maxlength="80" placeholder="Ej. Proyecto final Unidad 3" required>
+          <small class="hint">Máximo 80 caracteres. No se permiten símbolos < o >.</small>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="task-subject">Materia / Categoría <span aria-hidden="true">*</span></label>
+            <select id="task-subject" name="subject" required>
+              <option value="">Selecciona una opción...</option>
+              <option value="Programación Web">Programación Web</option>
+              <option value="Base de Datos">Base de Datos</option>
+              <option value="Ingeniería de Software">Ingeniería de Software</option>
+              <option value="Redes">Redes</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="task-priority">Prioridad</label>
+            <select id="task-priority" name="priority">
+              <option value="Media">Media</option>
+              <option value="Alta">Alta</option>
+              <option value="Baja">Baja</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="task-date">Fecha límite <span aria-hidden="true">*</span></label>
+            <input type="date" id="task-date" name="date" required>
+          </div>
+
+          <div class="field">
+            <label for="task-hours">Horas estimadas <span aria-hidden="true">*</span></label>
+            <input type="number" id="task-hours" name="hours" min="0.5" max="40" step="0.5" value="2" required>
+          </div>
+        </div>
+
+        <div id="form-feedback" class="feedback" role="alert" aria-live="assertive" hidden></div>
+
+        <button type="submit" class="btn-primary">Agregar actividad</button>
+      </form>
+    </section>
+
+    <!-- Columna derecha: Resumen, filtros y vista de resultados -->
+    <section class="panel results-panel" aria-labelledby="results-heading">
+      <div class="results-top">
+        <h2 id="results-heading">Tablero de actividades</h2>
+        <button type="button" id="clear-completed-btn" class="btn-ghost">Limpiar completadas</button>
+      </div>
+
+      <!-- Tarjetas de cálculo resumen -->
+      <div class="summary-grid" aria-label="Resumen de avance">
+        <article class="metric-box">
+          <span class="metric-label">Total</span>
+          <strong id="metric-total" class="metric-value">0</strong>
+        </article>
+        <article class="metric-box">
+          <span class="metric-label">Pendientes</span>
+          <strong id="metric-pending" class="metric-value">0</strong>
+        </article>
+        <article class="metric-box">
+          <span class="metric-label">Completadas</span>
+          <strong id="metric-done" class="metric-value">0</strong>
+        </article>
+        <article class="metric-box">
+          <span class="metric-label">Horas pendientes</span>
+          <strong id="metric-hours" class="metric-value">0 h</strong>
+        </article>
+      </div>
+
+      <!-- Barra de progreso -->
+      <div class="progress-wrapper">
+        <div class="progress-header">
+          <span id="progress-text">Avance general: 0%</span>
+        </div>
+        <div class="progress-track" role="progressbar" id="progress-bar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <!-- Controles de filtrado y búsqueda -->
+      <div class="filters-bar" role="search" aria-label="Filtrar actividades">
+        <input type="search" id="filter-search" placeholder="Buscar por título..." aria-label="Buscar por título">
+        <select id="filter-status" aria-label="Filtrar por estado">
+          <option value="todas">Todos los estados</option>
+          <option value="pendientes">Solo pendientes</option>
+          <option value="completadas">Solo completadas</option>
+        </select>
+        <select id="filter-subject" aria-label="Filtrar por materia">
+          <option value="todas">Todas las materias</option>
+          <option value="Programación Web">Programación Web</option>
+          <option value="Base de Datos">Base de Datos</option>
+          <option value="Ingeniería de Software">Ingeniería de Software</option>
+          <option value="Redes">Redes</option>
+        </select>
+      </div>
+
+      <!-- Lista dinámica de resultados -->
+      <ul id="task-list" class="task-list" aria-live="polite"></ul>
+
+      <!-- Estado vacío -->
+      <div id="empty-state" class="empty-state" hidden>
+        <p id="empty-title">No hay actividades registradas aún.</p>
+        <p class="empty-sub">Usa el formulario de la izquierda para agregar tu primera entrega o ajusta los filtros activos.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>Desarrollado por Alejandra Gomez Perez • Ingeniería en Sistemas • Universidad EDEC</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
